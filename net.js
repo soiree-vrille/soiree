@@ -1,6 +1,6 @@
 /* Connexion en ligne robuste : on se branche sur plusieurs serveurs publics gratuits en même temps.
 Si un réseau en bloque un, les autres prennent le relais. Ajoute #diag à l'adresse pour voir l'état. */
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
 var M=window.mqtt;if(!M)return;
 var q=new URLSearchParams(location.search).get('broker');
 var LIST=q?q.split(',').map(function(u){return [u,{}]}):[
@@ -32,4 +32,4 @@ end:function(f){cs.forEach(function(c){c.end(f)});return api}
 };
 Object.defineProperty(api,'connected',{get:function(){return cs.some(function(c){return c.connected})}});
 return api}};
-})();
+});
