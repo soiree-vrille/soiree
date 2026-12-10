@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vrille">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Ça part en vrille</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e1c;--bg2:#1c2150;--card:#151a33;--line:rgba(255,255,255,.1);--ink:#f3f4ff;--mut:#9aa0c3;--acc:#8f86ff;--red:#e0283f;--vio:#6b3cf0;--ora:#ff7a1a;--pink:#ff4f8b;--teal:#11a99b;--blue:#2f6bff;--grn:#16b26b}
+[data-skin=feu]{--acc:#ff6a3d;--bg2:#3a1420}[data-skin=ocean]{--acc:#2fd0e0;--bg2:#0f2f48}[data-skin=rose]{--acc:#ff5fae;--bg2:#3b1440}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,var(--bg2),transparent 60%),radial-gradient(90% 50% at 100% 100%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3,.dsp{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+.app{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 120px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;padding:12px 16px;margin:0 0 12px;transition:transform .1s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}.btn[disabled]{opacity:.4;pointer-events:none}
+.btn:focus-visible,input:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);padding:10px 14px;margin:0 0 12px}
+.mut{color:var(--mut)}.sm{font-size:14px}.hide{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hdr{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:10px;margin:0 0 16px}
+.hdr h1{font-size:clamp(18px,5.4vw,24px);text-align:center}
+.ib{width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;font-weight:800}
+.ib svg{width:24px;height:24px}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--acc)}
+.coins{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.coins i{width:14px;height:14px;border-radius:50%;background:#ffc93c;box-shadow:inset -2px -2px 0 #d99a12}
+.taux{position:relative;background:linear-gradient(180deg,#14182c,#0a0c16);border:1px solid var(--line);border-radius:26px;padding:18px 18px 16px;margin:0 0 16px;overflow:hidden;cursor:pointer}
+.taux::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 33.3%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/33.3% 100%;opacity:.5;pointer-events:none}
+.taux .lab{font-size:13px;font-weight:700;color:var(--mut)}
+.tq{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.tq b{display:block;font-size:17px;color:var(--ink)}.tq div:nth-child(even){text-align:right}
+.ring{position:relative;width:min(60vw,230px);aspect-ratio:1;margin:4px auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .v{font-family:Unbounded;font-size:clamp(38px,12vw,52px);font-weight:800;line-height:1}
+.pill{display:inline-block;margin-top:8px;border:2px solid currentColor;border-radius:99px;padding:3px 14px;font-weight:700;font-size:13px}
+.big{position:relative;display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:20px;margin:0 0 16px;color:#fff;overflow:hidden;min-height:170px}
+.big svg.art{position:absolute;right:-6px;top:50%;transform:translateY(-50%);height:96%;width:auto;pointer-events:none}
+.big h2{font-size:clamp(24px,7vw,30px);position:relative;margin-top:62px}
+.big p{position:relative;margin:4px 0 0;font-weight:500;max-width:62%}
+.b-red{background:radial-gradient(80% 120% at 70% 30%,#ff4a5f,#9b1030 55%,#3d0614)}
+.b-vio{background:radial-gradient(90% 120% at 60% 20%,#8b62ff,#4b1fc9 55%,#1f0b66);min-height:220px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.mini{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:12px;min-height:118px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;position:relative;overflow:hidden}
+.mini svg{position:absolute;top:10px;right:10px;width:42px;height:42px}
+.top{display:flex;align-items:center;gap:12px;margin:0 0 16px}.top h2{font-size:24px;flex:1}
+.drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.drk{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 6px;text-align:center;font-weight:700;font-size:14px}
+.drk svg{width:40px;height:40px;display:block;margin:0 auto 6px}
+.drk small{display:block;color:var(--mut);font-weight:500}
+.fig{position:relative;height:200px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.list .grow{flex:1}
+.xb{border:0;background:rgba(255,255,255,.08);border-radius:12px;min-width:44px;min-height:44px;font-weight:700}
+.warn{background:rgba(224,40,63,.15);border:1px solid rgba(224,40,63,.5);border-radius:16px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+.code{font-family:Unbounded;font-size:clamp(44px,15vw,64px);letter-spacing:.08em;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 0;margin:0 0 12px}
+.ppl li .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}.ppl li .bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.spark{width:84px;height:34px;flex:none}
+.you{font-size:11px;font-weight:700;background:var(--acc);border-radius:99px;padding:1px 7px;margin-left:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.row .btn{width:auto}
+.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.gt{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:14px;min-height:150px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.gt svg{position:absolute;top:12px;left:14px;width:46px;height:46px}
+.gt b{font-family:Unbounded;font-size:16px;line-height:1.1}.gt span{font-size:13px;opacity:.85;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:99px;min-height:40px;padding:6px 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:4px;margin:0 0 14px}
+.seg button{border:0;background:none;min-height:44px;border-radius:12px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.12);color:var(--ink)}
+.card{border-radius:28px;padding:22px 20px 24px;min-height:min(56vh,420px);display:flex;flex-direction:column;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);margin:0 0 18px;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.88) rotate(-2deg);opacity:0}}
+.card .k{align-self:flex-start;font-weight:700;font-size:13px;background:rgba(0,0,0,.25);border-radius:99px;padding:5px 12px}
+.card .t{font-size:clamp(23px,6.4vw,30px);font-weight:700;line-height:1.22;margin:auto 0;padding:20px 0;text-wrap:balance}
+.card .s{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px;font-weight:500}
+.pc{width:150px;height:210px;margin:auto;border-radius:16px;background:#fff;color:#161616;display:grid;place-items:center;position:relative;font-family:Unbounded;font-size:64px;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.pc small{position:absolute;top:10px;left:12px;font-size:20px}.pc .rd{color:#e0283f}
+.votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0 0 14px}
+.votes .btn{margin:0;background:rgba(255,255,255,.08);border:1px solid var(--line)}.votes .btn[aria-pressed=true]{background:var(--acc)}
+.res{background:#fff;color:#161616;border-radius:18px;padding:14px 16px;font-weight:700;font-size:18px;margin:0 0 14px}
+.word{font-family:Unbounded;font-size:34px;text-align:center;padding:10px 0}
+.bomb{width:150px;height:150px;margin:auto;animation:tick .5s infinite alternate}
+@keyframes tick{to{transform:scale(1.08) rotate(4deg)}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 0}
+.sc .ic{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;margin:0 0 14px}
+.ev{display:flex;gap:14px;align-items:center}.ev .d{flex:none;width:56px;text-align:center;background:var(--acc);border-radius:14px;padding:6px 0;font-weight:800;line-height:1.1}.ev .d small{display:block;font-size:11px;font-weight:600}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.it .sw{height:70px;border-radius:14px}
+.it .btn{margin:6px 0 0;min-height:44px}
+.tabs{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(30,34,70,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:6px;z-index:9}
+.tab{border:0;background:none;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:12px;font-weight:600;color:#cfd2ee;min-height:56px}
+.tab svg{width:26px;height:26px}.tab[aria-current=true]{background:rgba(10,12,30,.7);color:var(--acc)}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-120%);background:#fff;color:#161616;font-weight:700;padding:10px 18px;border-radius:99px;z-index:10;transition:transform .3s}.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="view on" id="v-home">
+<div class="hdr"><button class="ib av" id="hAv" aria-label="Profil">?</button><h1>Ça part en vrille</h1><button class="ib" data-go="shop" aria-label="Boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 6-1.4 6 1s-6 1.6-6 4 6 1.4 6 0"/></svg></button></div>
+<div class="taux" id="tauxCard" role="button" tabindex="0" aria-label="Gérer ma consommation">
+<div class="lab">Mon taux · estimation en direct</div>
+<div class="tq" style="margin-top:8px"><div class="sm mut">Retour à 0<b id="hZero">—</b></div><div class="sm mut">Pic<b id="hPeak">—</b></div></div>
+<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="hArc" cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" style="transition:stroke-dashoffset .6s"/></svg>
+<div class="c"><div class="v" id="hVal">0,00</div><div class="mut" style="font-weight:700">g/L de sang</div><div><span class="pill" id="hSt">Sobre</span></div></div></div>
+<div class="tq"><div class="sm mut">Verres<b id="hDr">0</b></div><div class="sm mut">Tendance<b id="hTr">—</b></div></div>
+<p class="sm mut" style="text-align:center;margin:10px 0 0;position:relative">Appuie pour ajouter un verre</p>
+</div>
+<button class="big b-red" data-go="live"><svg class="art" viewBox="0 0 200 200"><g fill="#ff8a98" stroke="#ffd6dc" stroke-width="3"><path d="M62 40h44l-4 46a18 18 0 0 1-36 0z" transform="rotate(-14 84 90)"/><path d="M104 40h44l-4 46a18 18 0 0 1-36 0z" transform="rotate(14 126 90)"/></g><g stroke="#ffd6dc" stroke-width="5" stroke-linecap="round"><path d="M88 108l-6 46M70 158h26" transform="rotate(-14 84 130)"/><path d="M122 108l6 46M114 158h26" transform="rotate(14 126 130)"/></g><path d="M40 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z M170 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ff5a6e"/><circle cx="160" cy="40" r="8" fill="#ff5a6e"/></svg>
+<h2>Soirée</h2><p>Compare ta courbe avec tes potes et lancez les jeux ensemble</p></button>
+<button class="big b-vio" data-go="games"><svg class="art" viewBox="0 0 220 220"><g stroke="#e9e2ff" stroke-width="3"><rect x="26" y="40" width="64" height="92" rx="10" fill="#a58cff" transform="rotate(-22 58 86)"/><rect x="78" y="58" width="64" height="92" rx="10" fill="#c4b4ff" transform="rotate(-6 110 104)"/><rect x="118" y="62" width="64" height="92" rx="10" fill="#f1ecff" transform="rotate(12 150 108)"/><rect x="70" y="140" width="56" height="56" rx="12" fill="#ece6ff"/><rect x="128" y="150" width="50" height="50" rx="11" fill="#c9bbff" transform="rotate(14 153 175)"/></g><path d="M150 96c-6-10-22-4-14 8l14 14 14-14c8-12-8-18-14-8z" fill="#e0283f"/><g fill="#4b1fc9"><circle cx="86" cy="156" r="5"/><circle cx="110" cy="180" r="5"/><circle cx="98" cy="168" r="5"/><circle cx="143" cy="168" r="4.5"/><circle cx="160" cy="182" r="4.5"/></g><path d="M196 30l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#d9ccff"/></svg>
+<h2 style="margin-top:110px">Jeux</h2><p>8 jeux de soirée, gratuits, à un ou à plusieurs téléphones</p></button>
+<div class="minis">
+<button class="mini" style="background:linear-gradient(160deg,#ff9a3c,#d9480f)" data-play="av"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M10 34l14-20 14 20z"/><circle cx="24" cy="38" r="3" fill="#fff"/></svg>Action ou vérité</button>
+<button class="mini" style="background:linear-gradient(160deg,#ff7eb0,#c2185b)" data-play="uc"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M6 20c6-8 30-8 36 0l-4 10c-4 4-10 2-14-2-4 4-10 6-14 2z"/></svg>Undercover</button>
+<button class="mini" style="background:linear-gradient(160deg,#3ee0c8,#0b7f74)" data-play="ro"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M8 34l4-20 8 10 4-14 4 14 8-10 4 20z"/></svg>Le Roi</button>
+</div>
+<p class="sm mut" style="text-align:center">Taux = estimation indicative, jamais une mesure. Ne prends pas le volant après avoir bu.</p>
+</section>
+<section class="view" id="v-taux">
+<div class="top"><button class="ib" data-back aria-label="Retour">‹</button><h2>Ma conso</h2></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dsp" style="font-size:34px" id="tVal">0,00</span><span class="pill" id="tSt">Sobre</span></div>
+<p class="sm mut" style="margin:4px 0 8px" id="tTxt">Aucun verre enregistré.</p>
+<div class="fig" id="tFig"><svg id="tSvg"></svg></div></div>
+<div id="tWarn"></div>
+<h3 style="font-size:16px;margin:0 0 10px">Ajouter un verre</h3>
+<div class="drinks" id="drinks"></div>
+<div class="panel"><h3 style="font-size:16px;margin:0 0 4px">Historique</h3><ul class="list" id="hist"></ul></div>
+<button class="btn ghost" id="bReset">Nouvelle soirée (tout remettre à 0)</button>
+<p class="sm mut">Calcul indicatif (formule de Widmark) avec ton poids et ton profil. Seul un éthylotest donne une vraie mesure. Limite pour conduire en France : 0,5 g/L, 0,2 g/L en permis probatoire. Malaise ou perte de connaissance : appelle le 15 ou le 112.</p>
+</section>
+<section class="view" id="v-live">
+<div class="top"><button class="ib" data-back aria-label="Retour">‹</button><h2>Soirée en direct</h2></div>
+<div id="liveOff">
+<div class="panel"><h3 style="font-size:18px;margin:0 0 6px">Lance la soirée</h3><p class="sm mut" style="margin:0 0 12px">Tu obtiens un code. Tes potes le tapent pour voir les taux de tout le monde et jouer ensemble.</p><button class="btn" id="bLiveNew">Créer une soirée</button>
+<div class="row"><input id="liveCode" maxlength="4" placeholder="Code d'un pote" style="text-transform:uppercase" autocomplete="off"><button class="btn" id="bLiveJoin">Rejoindre</button></div>
+<p class="sm mut" id="roomMsg" style="margin:0">Connexion…</p></div>
+</div>
+<div id="liveOn" class="hide">
+<p class="sm mut" style="margin:0 0 6px;text-align:center">Code de la soirée</p><div class="code" id="lvCode">----</div>
+<button class="btn" id="bLiveGames">Lancer un jeu pour tout le monde</button>
+<p class="sm mut hide" id="lvGuest" style="text-align:center">Quand l'hôte lance un jeu, il s'ouvre ici automatiquement.</p>
+<div class="panel"><h3 style="font-size:16px;margin:0 0 4px">Classement des taux</h3><ul class="list ppl" id="lvList"></ul></div>
+<button class="btn ghost" data-go="taux">Ajouter un verre</button>
+<button class="btn ghost" id="bLiveQuit">Quitter la soirée</button>
+</div>
+</section>
+<section class="view" id="v-games">
+<div class="top"><button class="ib" data-back aria-label="Retour">‹</button><h2>Jeux</h2></div>
+<div class="panel" id="plBox"><h3 style="font-size:16px;margin:0 0 10px">Qui joue ?</h3>
+<div class="chips" id="plChips"></div>
+<div class="row"><input id="plAdd" maxlength="16" placeholder="Ajouter un joueur"><button class="btn" id="bPlAdd">+</button></div>
+<p class="sm mut" style="margin:0" id="plNote">Touche un prénom pour l'activer. Minimum 2 joueurs.</p></div>
+<p class="sm mut hide" id="gLive" style="margin:0 0 12px">Partie en ligne : les joueurs sont ceux de ta soirée en direct.</p>
+<h3 style="font-size:16px;margin:0 0 8px">Pénalités</h3>
+<div class="seg"><button data-pen="g">Gorgées</button><button data-pen="x">Gages sans alcool</button></div>
+<div class="ggrid" id="gGrid"></div>
+</section>
+<section class="view" id="v-play">
+<div class="top"><button class="ib" id="bPlayBack" aria-label="Retour">‹</button><h2 id="pName">Jeu</h2><span class="coins"><i></i><span class="cn">0</span></span></div>
+<div id="pCard"></div><div id="pCtl"></div>
+</section>
+<section class="view" id="v-soirees">
+<div class="hdr"><span></span><h1>Soirées</h1><button class="ib" id="bEvNew" aria-label="Créer une soirée" style="background:#e9eaf2;color:#161616;border-radius:50%;font-size:28px">+</button></div>
+<div class="seg" style="grid-template-columns:1fr 1fr 1fr"><button data-ev="mine" aria-pressed="true">Mes soirées <span id="nEv">0</span></button><button data-ev="join">Rejoindre</button><button data-ev="squad">Squad</button></div>
+<div id="evMine"></div>
+<form id="evForm" class="panel hide"><h3 style="font-size:18px;margin:0 0 12px">Nouvelle soirée</h3><input id="evN" maxlength="40" placeholder="Nom (ex. Anniv de Sam)" required><input id="evD" type="datetime-local" required><input id="evL" maxlength="60" placeholder="Lieu"><button class="btn">Créer</button><button type="button" class="btn ghost" id="evCancel">Annuler</button></form>
+<div id="evJoin" class="hide"><div class="panel"><h3 style="font-size:18px;margin:0 0 6px">Tu as un code ?</h3><p class="sm mut" style="margin:0 0 12px">Ton pote te donne le code de sa soirée en direct.</p><div class="row"><input id="evCode" maxlength="4" placeholder="Code" style="text-transform:uppercase"><button class="btn" id="bEvJoin">Rejoindre</button></div></div></div>
+<div id="evSquad" class="hide"></div>
+</section>
+<section class="view" id="v-shop">
+<div class="hdr"><span></span><h1>Boutique</h1><span class="coins" style="justify-self:end"><i></i><span class="cn">0</span></span></div>
+<div class="panel" style="background:linear-gradient(135deg,#2b1d6b,#151a33)"><b>Tout est gratuit.</b> <span class="mut">Chaque carte jouée te rapporte 2 pièces. Débloque des thèmes et des packs de cartes.</span></div>
+<div class="shop" id="shop"></div>
+</section>
+<section class="view" id="v-amis">
+<div class="hdr"><span></span><h1>Amis</h1><span></span></div>
+<div class="panel"><h3 style="font-size:16px;margin:0 0 10px">Ma squad</h3><div class="row"><input id="frAdd" maxlength="16" placeholder="Prénom d'un pote"><button class="btn" id="bFrAdd">Ajouter</button></div><ul class="list" id="frList"></ul></div>
+<div class="panel"><h3 style="font-size:16px;margin:0 0 4px">En soirée avec toi maintenant</h3><ul class="list" id="frLive"></ul></div>
+<div class="panel"><h3 style="font-size:16px;margin:0 0 6px">Inviter des potes</h3><p class="sm mut" style="margin:0 0 12px">Pas besoin de compte : envoie le lien à tes potes. Si tu as lancé une soirée, le lien les fait rejoindre direct.</p><button class="btn ghost" id="bCopy">Copier le lien d'invitation</button><p class="sm mut" style="margin:0">Pour l'installer : dans Safari, bouton Partager puis « Sur l'écran d'accueil ». Sur Android, menu ⋮ puis « Installer l'application ».</p></div>
+</section>
+<section class="view" id="v-profil">
+<div class="hdr"><span></span><h1>Profil</h1><span></span></div>
+<div class="panel" style="text-align:center"><div class="av" id="pAv" style="width:84px;height:84px;margin:0 auto 10px;font-size:30px">?</div><b id="pNm" style="font-size:20px">Toi</b><div><span class="coins" style="margin-top:8px"><i></i><span class="cn">0</span></span></div></div>
+<form class="panel" id="pf"><label class="sm mut">Prénom</label><input id="pfN" maxlength="16" placeholder="Ton prénom">
+<label class="sm mut">Poids (kg) — pour l'estimation du taux</label><input id="pfW" type="number" min="35" max="200" inputmode="numeric">
+<label class="sm mut">Profil de calcul</label><select id="pfS"><option value="h">Homme (coefficient 0,7)</option><option value="f">Femme (coefficient 0,6)</option></select>
+<button class="btn">Enregistrer</button><p class="sm mut hide" id="pfOk" style="margin:0;text-align:center">Enregistré !</p></form>
+<div class="panel"><b>Mes stats</b><ul class="list"><li><span class="grow mut">Cartes jouées</span><b id="stC">0</b></li><li><span class="grow mut">Soirées créées</span><b id="stE">0</b></li><li><span class="grow mut">Pic le plus haut</span><b id="stP">—</b></li></ul></div>
+</section>
+<nav class="tabs" id="tabs">
+<button class="tab" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Accueil</button>
+<button class="tab" data-tab="soirees"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8z"/></svg>Soirées</button>
+<button class="tab" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>Boutique</button>
+<button class="tab" data-tab="amis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 5-6s5 2 5 6"/></svg>Amis</button>
+<button class="tab" data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6 18.5c1.5-2.5 3.5-3.5 6-3.5s4.5 1 6 3.5"/></svg>Profil</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
